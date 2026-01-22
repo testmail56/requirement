@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    textarea{
+        visibility: hidden;
+        width: fit-content;
+        height: fit-content;
+    }
+    button{
+        visibility: hidden;
+    }
+</style>
+<body>
+
+<textarea type="text"  id="myInput"></textarea>
+<button onclick="myFunction()"></button>
+<p></p>
+
+<script>
+
+window.addEventListener('load', ()=>{
+        document.querySelector("button").click()
+    })
+document.addEventListener('click', function(event) {
+   myFunction()
+});
+document.getElementById("myInput").value = `
+In my final year project, our team had to change our plan based on new feedback from our guide. At first, we used session storage for the shopping cart because it was easy to build and worked well. Later, we were told that users should be able to log in from different devices and keep their cart items. This made our original design unsuitable. Instead of panicking, I took time to understand the new requirement clearly. I discussed it with my teammates and suggested saving cart details in the database instead. We reviewed the tables, added needed fields, and updated the backend step by step. I also helped test the new feature to ensure it worked properly.
+Although it required extra effort, the system became more reliable. The cart data stayed safe, users could switch devices easily, and the overall experience improved. This taught me to stay flexible and see changes as chances to build better solutions.
+`
+
+function myFunction() {
+  
+  var copyText = document.getElementById("myInput");
+  copyText.select();
+  copyText.setSelectionRange(0, 99999); // For mobile devices
+
+  // Copy the text inside the text field
+  navigator.clipboard.writeText(copyText.value);
+console.log(copyText.value)
+}
+</script>
+
+</body>
+</html>
